@@ -18,35 +18,79 @@ sources:
   - yusyutu
 columns:
   - name: edition
-    title: 版の日付
-    description: 取り込んだ品目表の版の日付。税関が改正のたびに出す版のうち最新のもの
+    title:
+      ja: 版の日付
+      en: Edition date
+    description:
+      ja: 取り込んだ品目表の版の日付。税関が改正のたびに出す版のうち最新のもの
+      en: Date of the imported edition of the tariff schedule. The latest of the editions that Japan Customs issues at each revision
   - name: level
-    title: 階層（chapter / heading / subheading / statistical）
-    description: chapter=類（2 桁）、heading=項（4 桁）、subheading=号（6 桁）、statistical=統計細分（9 桁の統計番号）
+    title:
+      ja: 階層（chapter / heading / subheading / statistical）
+      en: Hierarchy level (chapter / heading / subheading / statistical)
+    description:
+      ja: chapter=類（2 桁）、heading=項（4 桁）、subheading=号（6 桁）、statistical=統計細分（9 桁の統計番号）
+      en: chapter=chapter (類, 2 digits), heading=heading (項, 4 digits), subheading=subheading (号, 6 digits), statistical=statistical subdivision (統計細分, 9-digit statistical code)
   - name: code
-    title: コード
-    description: 区切りの点を除いた数字の文字列（0101・010121・010121100 など）。先頭のゼロを保つ
+    title:
+      ja: コード
+      en: Code
+    description:
+      ja: 区切りの点を除いた数字の文字列（0101・010121・010121100 など）。先頭のゼロを保つ
+      en: String of digits with the separating dots removed (0101, 010121, 010121100 etc.). Leading zeros are kept
   - name: hs_code
-    title: HS コード（6 桁まで）
-    description: その行が属する HS の号（6 桁）。類・項の行は自分自身のコード。上 6 桁は国際共通で、外国の HS コードと結合するときに使う
+    title:
+      ja: HS コード（6 桁まで）
+      en: HS code (up to 6 digits)
+    description:
+      ja: その行が属する HS の号（6 桁）。類・項の行は自分自身のコード。上 6 桁は国際共通で、外国の HS コードと結合するときに使う
+      en: HS subheading (6 digits) to which the row belongs. Chapter and heading rows have their own code. The first 6 digits are internationally common and are used for joining with foreign HS codes
   - name: parent_code
-    title: 1 つ上の階層のコード（類は NULL）
-    description: 項なら類、号なら項、統計細分なら号のコード
+    title:
+      ja: 1 つ上の階層のコード（類は NULL）
+      en: Code one level up (NULL for chapters)
+    description:
+      ja: 項なら類、号なら項、統計細分なら号のコード
+      en: The chapter code for a heading, the heading code for a subheading, and the subheading code for a statistical subdivision
   - name: chapter_code
-    title: 類のコード
-    description: その行が属する類（2 桁）
+    title:
+      ja: 類のコード
+      en: Chapter code
+    description:
+      ja: その行が属する類（2 桁）
+      en: Chapter (2 digits) to which the row belongs
   - name: name
-    title: 品名
-    description: 品目表の品名の原文。番号や「－」の字下げの記号は落としている
+    title:
+      ja: 品名
+      en: Item name
+    description:
+      ja: 品目表の品名の原文。番号や「－」の字下げの記号は落としている
+      en: Original item name in the tariff schedule. Numbers and the indentation marks "－" are removed
   - name: full_name
-    title: 見出しをつないだ品名
-    description: 項の品名から、コードの無い見出し（「馬」「2 その他のもの」など）を含めて「 ＞ 」でつないだもの
+    title:
+      ja: 見出しをつないだ品名
+      en: Item name with headings joined
+    description:
+      ja: 項の品名から、コードの無い見出し（「馬」「2 その他のもの」など）を含めて「 ＞ 」でつないだもの
+      en: Names from the item name of the heading onward, including headings without a code ("馬", "2 その他のもの" etc.), joined with " ＞ "
   - name: unit_1
-    title: 単位 I
-    description: 統計の第 1 単位（NO・SM など）。統計細分の行だけに入る
+    title:
+      ja: 単位 I
+      en: Unit I
+    description:
+      ja: 統計の第 1 単位（NO・SM など）。統計細分の行だけに入る
+      en: First statistical unit (NO, SM etc.). Filled only for statistical subdivision rows
   - name: unit_2
-    title: 単位 II
-    description: 統計の第 2 単位（KG・MT など）。統計細分の行だけに入る
+    title:
+      ja: 単位 II
+      en: Unit II
+    description:
+      ja: 統計の第 2 単位（KG・MT など）。統計細分の行だけに入る
+      en: Second statistical unit (KG, MT etc.). Filled only for statistical subdivision rows
   - name: source_url
-    title: 取り込み元のページ
-    description: その行を読んだ類のページの URL
+    title:
+      ja: 取り込み元のページ
+      en: Source page
+    description:
+      ja: その行を読んだ類のページの URL
+      en: URL of the chapter page from which the row was read
