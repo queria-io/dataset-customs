@@ -1,5 +1,7 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 輸入統計品目表
+title:
+  ja: 輸入統計品目表
+  en: Statistical codes for imports
 description: |-
   税関の輸入統計品目表の、類（2 桁）・項（4 桁）・号（6 桁）・統計細分（9 桁）を 1 行ずつ持つテーブルです。毎月、税関の最新の版から作り直します。
 
