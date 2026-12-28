@@ -20,10 +20,12 @@ import html
 import logging
 import re
 import time
+from datetime import datetime
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin
 from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
 
 logger = logging.getLogger("pipelines")
 
@@ -64,12 +66,20 @@ def text(cell: str) -> str:
 
 
 def latest_edition(index_url: str) -> tuple[str, str]:
-    """一覧のページから最新の日付のフォルダを返す（("2026_10_31", そのページの URL)）。"""
+    """一覧のページから、今日までで最新の日付のフォルダを返す（("2026_10_31", そのページの URL)）。
+
+    施行前の日付のフォルダも一覧に載り、ページがまだ無いことがある。
+    """
     page = fetch(BASE + index_url)
-    dates = sorted(set(re.findall(r'href="(\d{4}(?:_\d{1,2}_\d{1,2}|_\d+)?)/index\.html?"', page)))
-    if not dates:
-        raise SystemExit(f"{index_url} に日付のフォルダが無い")
-    edition = max(dates, key=lambda d: [int(n) for n in d.split("_")])
+    today = datetime.now(ZoneInfo("Asia/Tokyo"))
+    dates = {
+        tuple(int(n) for n in d.split("_")): d
+        for d in re.findall(r'href="(\d{4}(?:_\d{1,2}_\d{1,2}|_\d+)?)/index\.html?"', page)
+    }
+    started = [d for d in dates if d <= (today.year, today.month, today.day)]
+    if not started:
+        raise SystemExit(f"{index_url} に今日までの日付のフォルダが無い")
+    edition = dates[max(started)]
     return edition, urljoin(BASE + index_url, f"{edition}/index.htm")
 
 

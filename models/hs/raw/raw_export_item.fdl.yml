@@ -1,3 +1,4 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: hs.raw_export_item
 description: pipelines/customs.py が書いた輸出統計品目表の CSV を、すべて文字列のまま読んだもの
 hidden: true
