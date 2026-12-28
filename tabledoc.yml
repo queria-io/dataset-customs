@@ -9,15 +9,26 @@ description: |-
   出典：税関ホームページ「輸入統計品目表（実行関税率表）」「輸出統計品目表」（財務省関税局・税関）を加工して作成
 image: cover.png
 topics:
-  - HS コード
-  - 統計品目番号
-  - 統計品目表
-  - 実行関税率表
-  - 品目分類
-  - 輸出
-  - 輸入
-  - 貿易
-  - 税関
+  ja:
+    - HS コード
+    - 統計品目番号
+    - 統計品目表
+    - 実行関税率表
+    - 品目分類
+    - 輸出
+    - 輸入
+    - 貿易
+    - 税関
+  en:
+    - HS codes
+    - statistical codes
+    - statistical code list
+    - tariff schedule
+    - commodity classification
+    - exports
+    - imports
+    - trade
+    - customs
 language: ja
 licenses:
   - JP-PDL-1.0
